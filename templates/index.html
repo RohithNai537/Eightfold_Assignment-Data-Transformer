@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-Source Candidate Data Transformer Dashboard</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-dark: #0A0F1D;
+      --panel-bg: rgba(22, 29, 49, 0.7);
+      --border-glow: rgba(59, 130, 246, 0.2);
+      --border-accent: rgba(255, 255, 255, 0.08);
+      --text-main: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --primary: #3B82F6;
+      --primary-hover: #2563EB;
+      --accent: #10B981;
+      --accent-glow: rgba(16, 185, 129, 0.2);
+      --danger: #EF4444;
+      --warning: #F59E0B;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.07) 0%, transparent 45%);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+    }
+
+    /* Header */
+    header {
+      margin-bottom: 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-accent);
+      padding-bottom: 1.5rem;
+    }
+
+    .brand h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #FFF 30%, #3B82F6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .brand p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 0.25rem;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.875rem;
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-secondary {
+      background-color: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      border-color: var(--border-accent);
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 0 15px rgba(59, 130, 246, 0.35);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      box-shadow: 0 0 25px rgba(59, 130, 246, 0.55);
+    }
+
+    /* Grid Layout */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Panel Card */
+    .card {
+      background: var(--panel-bg);
+      border: 1px solid var(--border-accent);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--primary), transparent);
+      opacity: 0.6;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #fff;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    /* Input Forms */
+    .input-tabs {
+      display: flex;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 0.25rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      border: 1px solid var(--border-accent);
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.5rem 0;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: all 0.15s ease-in-out;
+    }
+
+    .tab-btn.active {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    textarea {
+      width: 100%;
+      height: 250px;
+      background-color: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border-accent);
+      border-radius: 10px;
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      padding: 1rem;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s ease-in-out;
+    }
+
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 10px var(--border-glow);
+    }
+
+    .textarea-small {
+      height: 120px;
+    }
+
+    /* Output Results Visualizer */
+    .viz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      background: rgba(255, 255, 255, 0.02);
+      padding: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-accent);
+    }
+
+    .metric-gauge {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .gauge-circle {
+      position: relative;
+      width: 60px;
+      height: 60px;
+    }
+
+    .gauge-circle svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .gauge-circle circle {
+      fill: none;
+      stroke-width: 4;
+    }
+
+    .circle-bg {
+      stroke: rgba(255, 255, 255, 0.05);
+    }
+
+    .circle-val {
+      stroke: var(--accent);
+      stroke-linecap: round;
+      transition: stroke-dasharray 0.5s ease-in-out;
+    }
+
+    .gauge-value {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .metric-label h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .metric-label p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .badge-success {
+      background-color: rgba(16, 185, 129, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .badge-warning {
+      background-color: rgba(245, 158, 11, 0.15);
+      color: var(--warning);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    /* Skills Cloud */
+    .skills-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .skill-tag {
+      background-color: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-accent);
+      border-radius: 6px;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s;
+    }
+
+    .skill-tag:hover {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-color: var(--primary);
+    }
+
+    .skill-conf {
+      font-size: 0.7rem;
+      font-weight: 700;
+      border-radius: 3px;
+      padding: 0.05rem 0.2rem;
+    }
+
+    .conf-high {
+      background-color: var(--accent-glow);
+      color: var(--accent);
+    }
+
+    .conf-med {
+      background-color: rgba(245, 158, 11, 0.2);
+      color: var(--warning);
+    }
+
+    .conf-low {
+      background-color: rgba(239, 68, 68, 0.2);
+      color: var(--danger);
+    }
+
+    /* Timelines (Provenance & Experience) */
+    .timeline {
+      margin-top: 1rem;
+      border-left: 2px solid var(--border-accent);
+      padding-left: 1rem;
+      margin-left: 0.5rem;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 1rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: calc(-1rem - 6px);
+      top: 4px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--primary);
+      box-shadow: 0 0 8px var(--primary);
+    }
+
+    .timeline-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .timeline-desc {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    /* JSON Display */
+    .json-wrapper {
+      position: relative;
+    }
+
+    .json-wrapper pre {
+      background-color: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border-accent);
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      padding: 1.25rem;
+      overflow-x: auto;
+      max-height: 400px;
+      color: #E5E7EB;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-accent);
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .copy-btn:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+      color: #fff;
+    }
+
+    /* Error Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(239, 68, 68, 0.95);
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+      z-index: 1000;
+      display: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .source-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+      font-weight: 600;
+      display: block;
+    }
+
+    /* Loading overlay */
+    .loader {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(10, 15, 29, 0.8);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      gap: 1rem;
+      border-radius: 16px;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(59, 130, 246, 0.1);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* File Upload Styling */
+    .file-upload-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-accent);
+      border-radius: 8px;
+    }
+
+    .file-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .file-upload-btn {
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-accent);
+      color: var(--text-main);
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .file-upload-btn:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-color: var(--primary);
+      box-shadow: 0 0 10px rgba(59, 130, 246, 0.2);
+    }
+
+    .uploaded-file-info {
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    /* Sources Checklist Styling */
+    .sources-checklist {
+      background: rgba(0, 0, 0, 0.18);
+      border: 1px solid var(--border-accent);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .sources-checklist-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.75px;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 640px) {
+      .checklist-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+    }
+
+    .checklist-item.loaded {
+      border-color: rgba(16, 185, 129, 0.2);
+      background: rgba(16, 185, 129, 0.03);
+    }
+
+    .check-icon {
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
+    .check-valid {
+      color: var(--accent);
+    }
+
+    .check-invalid {
+      color: var(--text-muted);
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>Multi-Source Candidate Transformer</h1>
+        <p>Ingest &amp; consolidate CSV, ATS, notes, and resumes into clean canonical profiles</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-secondary" onclick="loadSampleData()">
+          Load Mock Data
+        </button>
+        <button class="btn btn-primary" onclick="runPipeline()">
+          Consolidate &amp; Transform
+        </button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- Left Panel: Input Sources -->
+      <div>
+        <div class="card">
+          <div class="card-title">
+            <span>Input Candidates Source Channels</span>
+          </div>
+
+          <div class="input-tabs">
+            <button class="tab-btn active" onclick="switchTab(event, 'tab-csv')">Recruiter CSV</button>
+            <button class="tab-btn" onclick="switchTab(event, 'tab-ats')">ATS JSON</button>
+            <button class="tab-btn" onclick="switchTab(event, 'tab-notes')">Recruiter Notes</button>
+            <button class="tab-btn" onclick="switchTab(event, 'tab-resume')">Resume Prose</button>
+          </div>
+
+          <div id="tab-csv" class="tab-content active">
+            <span class="source-label">Simulate Recruiter Export Row</span>
+            <textarea id="csv_input" placeholder="name,email,phone,current_company,title,skills..."></textarea>
+            <div class="file-upload-row">
+              <span class="file-label">Or upload Recruiter CSV file</span>
+              <label class="file-upload-btn">
+                📁 Upload CSV
+                <input type="file" id="csv_file" accept=".csv" style="display:none" onchange="handleFileSelect(event, 'csv')">
+              </label>
+              <span id="csv_file_info" class="uploaded-file-info"></span>
+            </div>
+          </div>
+
+          <div id="tab-ats" class="tab-content">
+            <span class="source-label">ATS JSON Data Structure</span>
+            <textarea id="ats_input" placeholder="{ 'firstName': 'John', ... }"></textarea>
+            <div class="file-upload-row">
+              <span class="file-label">Or upload ATS JSON file</span>
+              <label class="file-upload-btn">
+                📁 Upload ATS JSON
+                <input type="file" id="ats_file" accept=".json" style="display:none" onchange="handleFileSelect(event, 'ats')">
+              </label>
+              <span id="ats_file_info" class="uploaded-file-info"></span>
+            </div>
+          </div>
+
+          <div id="tab-notes" class="tab-content">
+            <span class="source-label">Free-form Call Remarks / Feedback notes</span>
+            <textarea id="notes_input" placeholder="Candidate notes and comments..."></textarea>
+            <div class="file-upload-row">
+              <span class="file-label">Or upload Notes text file</span>
+              <label class="file-upload-btn">
+                📁 Upload Notes
+                <input type="file" id="notes_file" accept=".txt" style="display:none" onchange="handleFileSelect(event, 'notes')">
+              </label>
+              <span id="notes_file_info" class="uploaded-file-info"></span>
+            </div>
+          </div>
+
+          <div id="tab-resume" class="tab-content">
+            <span class="source-label">Resume Raw Text Document</span>
+            <textarea id="resume_input" placeholder="Resume summary, experience, education..."></textarea>
+            <div class="file-upload-row">
+              <span class="file-label">Or upload Resume (PDF/DOCX/TXT)</span>
+              <label class="file-upload-btn">
+                📁 Upload Resume
+                <input type="file" id="resume_file" accept=".pdf,.docx,.txt" style="display:none" onchange="handleFileSelect(event, 'resume')">
+              </label>
+              <span id="resume_file_info" class="uploaded-file-info"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Runtime Output Configuration Projection</span>
+          </div>
+          <span class="source-label">Configure JSON mappings, normalizers, and missing policies</span>
+          <textarea id="config_input" class="textarea-small">{{ default_config }}</textarea>
+        </div>
+      </div>
+
+      <!-- Right Panel: Consolidated Visualizations -->
+      <div>
+        <div class="card" style="min-height: 480px;">
+          <div id="loading-overlay" class="loader">
+            <div class="spinner"></div>
+            <p>Executing pipeline transformation stages...</p>
+          </div>
+
+          <div class="card-title" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <span>Unified Results Dashboard</span>
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <select id="candidate-selector" onchange="handleCandidateSelect(this.value)" style="display: none; background: rgba(255,255,255,0.08); border: 1px solid var(--border-accent); border-radius: 6px; padding: 0.35rem 0.75rem; color: #fff; font-size: 0.8rem; font-weight: 600; outline: none; cursor: pointer;"></select>
+              <div id="valid-badge" style="display: none;"></div>
+            </div>
+          </div>
+
+          <div id="results-empty" style="text-align: center; padding: 5rem 0; color: var(--text-muted);">
+            <p style="font-size: 1.1rem; font-weight: 500;">No output generated yet</p>
+            <p style="font-size: 0.85rem; margin-top: 0.5rem;">Fill in your inputs on the left and click "Consolidate &amp; Transform"</p>
+          </div>
+
+          <div id="results-content" style="display: none;">
+            <div class="sources-checklist">
+              <div class="sources-checklist-title">Pipeline Ingested Channels</div>
+              <div id="checklist-container" class="checklist-grid"></div>
+            </div>
+            <div class="viz-header">
+              <div class="metric-label">
+                <h4 id="candidate-name">John Doe</h4>
+                <p id="candidate-headline">Software Engineer</p>
+              </div>
+              <div class="metric-gauge">
+                <div class="gauge-circle">
+                  <svg>
+                    <circle class="circle-bg" cx="30" cy="30" r="26"></circle>
+                    <circle id="confidence-circle" class="circle-val" cx="30" cy="30" r="26" stroke-dasharray="163.36" stroke-dashoffset="163.36"></circle>
+                  </svg>
+                  <div id="confidence-value" class="gauge-value">0%</div>
+                </div>
+                <div class="metric-label">
+                  <h4>Overall Confidence</h4>
+                  <p>Cross-source verification rating</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-title" style="font-size: 1rem; border-top: 1px solid var(--border-accent); padding-top: 1.5rem; margin-top: 1rem;">
+              <span>Normalized Tech Skills Matrix</span>
+            </div>
+            <div id="skills-container" class="skills-cloud"></div>
+
+            <div class="card-title" style="font-size: 1rem; border-top: 1px solid var(--border-accent); padding-top: 1.5rem; margin-top: 1rem;">
+              <span>Data Provenance Log</span>
+            </div>
+            <div id="provenance-container" class="timeline"></div>
+
+            <div class="card-title" style="font-size: 1rem; border-top: 1px solid var(--border-accent); padding-top: 1.5rem; margin-top: 1rem; justify-content: flex-start; gap: 1rem;">
+              <button class="tab-btn active" id="btn-show-canon" onclick="switchOutputTab('canon')">Canonical Output JSON</button>
+              <button class="tab-btn" id="btn-show-custom" onclick="switchOutputTab('custom')">Projected Custom Config JSON</button>
+            </div>
+
+            <div id="output-canon" class="json-wrapper">
+              <button class="copy-btn" onclick="copyJson('json-pre-canon')">Copy</button>
+              <pre id="json-pre-canon"></pre>
+            </div>
+
+            <div id="output-custom" class="json-wrapper" style="display: none;">
+              <button class="copy-btn" onclick="copyJson('json-pre-custom')">Copy</button>
+              <pre id="json-pre-custom"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-err" class="toast"></div>
+
+  <script>
+    // Tab switching
+    function switchTab(evt, tabId) {
+      const contents = document.querySelectorAll('.tab-content');
+      contents.forEach(c => c.classList.remove('active'));
+      
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(b => b.classList.remove('active'));
+
+      document.getElementById(tabId).classList.add('active');
+      evt.currentTarget.classList.add('active');
+    }
+
+    function switchOutputTab(mode) {
+      if (mode === 'canon') {
+        document.getElementById('output-canon').style.display = 'block';
+        document.getElementById('output-custom').style.display = 'none';
+        document.getElementById('btn-show-canon').classList.add('active');
+        document.getElementById('btn-show-custom').classList.remove('active');
+      } else {
+        document.getElementById('output-canon').style.display = 'none';
+        document.getElementById('output-custom').style.display = 'block';
+        document.getElementById('btn-show-canon').classList.remove('active');
+        document.getElementById('btn-show-custom').classList.add('active');
+      }
+    }
+
+    // Load Mock Data
+    function loadSampleData() {
+      // Mock CSV — 4 distinct candidates (each row = one candidate)
+      document.getElementById('csv_input').value = [
+        'candidate_id,name,email,phone,current_company,title,experience,skills',
+        'C001,John Doe,johndoe@example.com,1-555-019-2834,Google,Senior Software Engineer,7 years,"Python, Django, Docker, Kubernetes, Redis"',
+        'C002,Priya Sharma,priya.sharma@techcorp.io,+91-98765-43210,Microsoft,Data Scientist,5 years,"Python, TensorFlow, PyTorch, SQL, Machine Learning"',
+        'C003,Rohith Naidu,rohith.n@startup.com,+91-99887-76655,Flipkart,Backend Engineer,3 years,"Java, Spring Boot, PostgreSQL, AWS, Docker"',
+        'C004,Anjali Reddy,anjali.r@globalsoft.com,+1-415-234-5678,Amazon,ML Engineer,6 years,"Python, NLP, PyTorch, Spark, Kafka"'
+      ].join('\n');
+
+      // Mock ATS JSON — matches C001 (John Doe) and C002 (Priya Sharma) by email for merge
+      document.getElementById('ats_input').value = JSON.stringify({
+        "candidates": [
+          {
+            "candidate_id": "C001",
+            "full_name": "John Doe",
+            "email": "johndoe@example.com",
+            "phone": "+15550192834",
+            "location": { "city": "San Francisco", "state": "CA", "country": "US" },
+            "headline": "Senior Software Engineer",
+            "years_experience": 7,
+            "skills": ["Python", "Django", "Redis", "Docker", "Kubernetes", "AWS"],
+            "experience": [{ "company": "Google Inc.", "title": "Senior Software Engineer", "start_date": "2018-06", "end_date": "present" }],
+            "education": [{ "institution": "MIT", "degree": "Bachelor's", "field": "Computer Science", "graduation_year": 2017 }],
+            "links": { "linkedin": "https://linkedin.com/in/johndoe", "github": "https://github.com/johndoe" }
+          },
+          {
+            "candidate_id": "C002",
+            "full_name": "Priya Sharma",
+            "email": "priya.sharma@techcorp.io",
+            "phone": "+919876543210",
+            "location": { "city": "Bangalore", "state": "KA", "country": "IN" },
+            "headline": "Senior Data Scientist",
+            "years_experience": 5,
+            "skills": ["Python", "TensorFlow", "Keras", "SQL", "Spark"],
+            "experience": [{ "company": "Microsoft", "title": "Data Scientist", "start_date": "2019-03", "end_date": "present" }],
+            "education": [{ "institution": "IIT Bombay", "degree": "Master's", "field": "Data Science", "graduation_year": 2019 }],
+            "links": { "linkedin": "https://linkedin.com/in/priyasharma", "github": "https://github.com/priyasharma" }
+          }
+        ]
+      }, null, 2);
+
+      // Mock Notes — matches John Doe by email
+      document.getElementById('notes_input').value = `Interview notes for John Doe (johndoe@example.com). Excellent backend dev.\nHe mentioned 5+ years of experience with Python and Microservices.\nPhone: (555) 019-2834. Lives in San Francisco, California.`;
+
+      // Mock Resume — matches John Doe by name + email
+      document.getElementById('resume_input').value = `JOHN DOE\njohndoe@example.com | (555) 019-2834 | San Francisco, CA\nhttps://github.com/johndoe | https://linkedin.com/in/johndoe\n\nEXPERIENCE\nSoftware Engineer at Google\n2021-06 to Present\nBuilding search infrastructure.\n\nEDUCATION\nMassachusetts Institute of Technology\nB.S. Computer Science, 2017\n\nSKILLS\nPython, Django, AWS, SQL, Git, Docker, Kubernetes, Redis\n\nProject: Distributed Cache System\nBuilt a Redis-based caching layer serving 1M RPS.`;
+    }
+
+    // Copy to clipboard
+    function copyJson(elementId) {
+      const text = document.getElementById(elementId).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        showToast("JSON copied to clipboard!");
+      });
+    }
+
+    // Show Toast Notification
+    function showToast(msg, isErr = false) {
+      const toast = document.getElementById('toast-err');
+      toast.innerText = msg;
+      toast.style.background = isErr ? 'rgba(239, 68, 68, 0.95)' : '#10B981';
+      toast.style.display = 'block';
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 3000);
+    }
+
+    // Global store for uploaded file objects
+    const uploadedFiles = {
+      csv: null,
+      ats: null,
+      notes: null,
+      resume: null
+    };
+
+    // File picker selection handler
+    function handleFileSelect(event, channel) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      uploadedFiles[channel] = file;
+      
+      // Update UI indicator
+      const infoSpan = document.getElementById(`${channel}_file_info`);
+      infoSpan.style.display = 'inline-flex';
+      infoSpan.innerHTML = `✓ ${file.name}`;
+      
+      // Read text content in browser to populate the textarea (where applicable)
+      const ext = file.name.split('.').pop().toLowerCase();
+      if (ext === 'csv' || ext === 'json' || ext === 'txt') {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById(`${channel}_input`).value = e.target.result;
+        };
+        reader.readAsText(file);
+      } else {
+        // Binary files like PDF/DOCX - clear textarea and notify user it will parse on submit
+        document.getElementById(`${channel}_input`).value = `[Binary File Loaded: ${file.name}. Click 'Consolidate & Transform' to upload and extract contents via pipeline]`;
+      }
+    }
+
+    // Run Transformer Pipeline via FormData
+    async function runPipeline() {
+      const loader = document.getElementById('loading-overlay');
+      loader.style.display = 'flex';
+
+      const formData = new FormData();
+      
+      // Append text areas
+      formData.append('recruiter_csv', document.getElementById('csv_input').value);
+      formData.append('ats_json', document.getElementById('ats_input').value);
+      formData.append('recruiter_notes', document.getElementById('notes_input').value);
+      formData.append('resume_text', document.getElementById('resume_input').value);
+      formData.append('custom_config', document.getElementById('config_input').value);
+
+      // Append binary/uploaded files
+      if (uploadedFiles.csv) formData.append('csv_file', uploadedFiles.csv);
+      if (uploadedFiles.ats) formData.append('ats_file', uploadedFiles.ats);
+      if (uploadedFiles.notes) formData.append('notes_file', uploadedFiles.notes);
+      if (uploadedFiles.resume) formData.append('resume_file', uploadedFiles.resume);
+
+      try {
+        const response = await fetch('/api/transform', {
+          method: 'POST',
+          body: formData
+        });
+
+        const data = await response.json();
+        loader.style.display = 'none';
+
+        if (!data.success) {
+          showToast(data.error || "Transformation failed", true);
+          return;
+        }
+
+        renderResults(data);
+      } catch (err) {
+        loader.style.display = 'none';
+        showToast("Error communicating with server", true);
+      }
+    }
+
+    // Global store for all candidate results
+    let _allCandidates = [];
+
+    // Render output data (multi-candidate aware)
+    function renderResults(data) {
+      document.getElementById('results-empty').style.display = 'none';
+      document.getElementById('results-content').style.display = 'block';
+
+      // Store all candidates globally
+      _allCandidates = data.candidates || [];
+
+      // ── Candidate Selector Dropdown ──
+      const selector = document.getElementById('candidate-selector');
+      selector.innerHTML = '';
+      if (_allCandidates.length > 1) {
+        selector.style.display = 'inline-block';
+        _allCandidates.forEach((c, idx) => {
+          const opt = document.createElement('option');
+          opt.value = idx;
+          opt.textContent = c.name || `Candidate ${idx + 1}`;
+          selector.appendChild(opt);
+        });
+      } else {
+        selector.style.display = 'none';
+      }
+
+      // Render Checklist of Loaded Input Channels
+      const checklistContainer = document.getElementById('checklist-container');
+      checklistContainer.innerHTML = '';
+      const sourcesLoaded = data.sources_loaded || [];
+      if (sourcesLoaded.length > 0) {
+        sourcesLoaded.forEach(s => {
+          const div = document.createElement('div');
+          div.className = `checklist-item ${s.loaded ? 'loaded' : ''}`;
+          const icon = s.loaded ? '✓' : '✗';
+          const iconClass = s.loaded ? 'check-valid' : 'check-invalid';
+          div.innerHTML = `<span class="check-icon ${iconClass}">${icon}</span> <span>${s.name}</span>`;
+          checklistContainer.appendChild(div);
+        });
+      }
+
+      // Render first candidate by default
+      const firstCand = _allCandidates[0] || { default_output: data.default_output, custom_output: data.custom_output, schema_valid: data.schema_valid };
+      renderCandidatePanel(firstCand, data.schema_valid, data.validation_errors || []);
+    }
+
+    // Render a single candidate's details into the panel
+    function renderCandidatePanel(cand, globalValid, globalErrors) {
+      const canon  = cand.default_output || {};
+      const custom = cand.custom_output;
+      const isValid = (cand.schema_valid !== undefined) ? cand.schema_valid : globalValid;
+
+      // Header
+      document.getElementById('candidate-name').innerText = canon.full_name || 'Unknown';
+      document.getElementById('candidate-headline').innerText = canon.headline || 'No title parsed';
+
+      // Confidence Gauge
+      const confVal = Math.round((canon.overall_confidence || 0) * 100);
+      document.getElementById('confidence-value').innerText = confVal + '%';
+      const circumference = 163.36;
+      document.getElementById('confidence-circle').style.strokeDashoffset =
+        circumference - (confVal / 100) * circumference;
+
+      // Schema badge
+      const badge = document.getElementById('valid-badge');
+      badge.style.display = 'inline-block';
+      if (isValid) {
+        badge.className = 'badge badge-success';
+        badge.innerText = 'Schema Valid';
+      } else {
+        badge.className = 'badge badge-warning';
+        badge.innerText = 'Schema Warnings';
+      }
+
+      // Skills
+      const skillsContainer = document.getElementById('skills-container');
+      skillsContainer.innerHTML = '';
+      if (canon.skills && canon.skills.length > 0) {
+        canon.skills.forEach(s => {
+          const div = document.createElement('div');
+          div.className = 'skill-tag';
+          let ratingClass = 'conf-low';
+          if (s.confidence >= 0.8) ratingClass = 'conf-high';
+          else if (s.confidence >= 0.6) ratingClass = 'conf-med';
+          div.innerHTML = `${s.name} <span class="skill-conf ${ratingClass}">${(s.confidence || 0).toFixed(1)}</span>`;
+          skillsContainer.appendChild(div);
+        });
+      } else {
+        skillsContainer.innerHTML = '<p style="font-size:0.8rem;color:var(--text-muted);">No skills extracted</p>';
+      }
+
+      // Provenance
+      const provContainer = document.getElementById('provenance-container');
+      provContainer.innerHTML = '';
+      if (canon.provenance && canon.provenance.length > 0) {
+        canon.provenance.slice(0, 6).forEach(p => {
+          const item = document.createElement('div');
+          item.className = 'timeline-item';
+          const conf = (p.confidence !== undefined) ? ` · conf ${(p.confidence * 100).toFixed(0)}%` : '';
+          item.innerHTML = `
+            <div class="timeline-title">${p.field}: <span style="color:var(--primary);">${p.source}</span>${conf}</div>
+            <div class="timeline-desc">Method: ${p.method}</div>
+          `;
+          provContainer.appendChild(item);
+        });
+        if (canon.provenance.length > 6) {
+          const extra = document.createElement('p');
+          extra.style.cssText = 'font-size:0.75rem;color:var(--text-muted);margin-top:0.5rem;';
+          extra.innerText = `+ ${canon.provenance.length - 6} more provenance entries (see JSON below)`;
+          provContainer.appendChild(extra);
+        }
+      } else {
+        provContainer.innerHTML = '<p style="font-size:0.8rem;color:var(--text-muted);">No provenance tracked</p>';
+      }
+
+      // JSON output
+      document.getElementById('json-pre-canon').innerText = JSON.stringify(canon, null, 2);
+      document.getElementById('json-pre-custom').innerText =
+        custom ? JSON.stringify(custom, null, 2) : 'Custom configuration not loaded.';
+    }
+
+    // Called when user picks from the candidate dropdown
+    function handleCandidateSelect(idxStr) {
+      const idx = parseInt(idxStr, 10);
+      if (isNaN(idx) || !_allCandidates[idx]) return;
+      renderCandidatePanel(_allCandidates[idx]);
+    }
+  </script>
+</body>
+</html>

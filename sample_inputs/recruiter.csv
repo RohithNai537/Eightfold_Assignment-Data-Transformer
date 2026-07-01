@@ -1,0 +1,5 @@
+candidate_id,name,email,phone,current_company,title,experience,skills
+C001,John Doe,johndoe@example.com,1-555-019-2834,Google,Senior Software Engineer,7 years,"Python, Django, Docker, Kubernetes, Redis"
+C002,Priya Sharma,priya.sharma@techcorp.io,+91-98765-43210,Microsoft,Data Scientist,5 years,"Python, TensorFlow, PyTorch, SQL, Machine Learning"
+C003,Rohith Naidu,rohith.n@startup.com,+91-99887-76655,Flipkart,Backend Engineer,3 years,"Java, Spring Boot, PostgreSQL, AWS, Docker"
+C004,Anjali Reddy,anjali.r@globalsoft.com,+1-415-234-5678,Amazon,ML Engineer,6 years,"Python, NLP, PyTorch, Spark, Kafka"

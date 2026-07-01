@@ -1,0 +1,520 @@
+[
+  {
+    "full_name": "John Doe",
+    "primary_email": "johndoe@example.com",
+    "phone": "+15550192834",
+    "skills": [
+      {
+        "name": "Python",
+        "confidence": 1.0
+      },
+      {
+        "name": "Django",
+        "confidence": 1.0
+      },
+      {
+        "name": "Docker",
+        "confidence": 1.0
+      },
+      {
+        "name": "Kubernetes",
+        "confidence": 1.0
+      },
+      {
+        "name": "Redis",
+        "confidence": 0.85
+      },
+      {
+        "name": "AWS",
+        "confidence": 0.85
+      },
+      {
+        "name": "SQL",
+        "confidence": 0.4
+      },
+      {
+        "name": "Git",
+        "confidence": 0.4
+      }
+    ],
+    "overall_confidence": 0.76,
+    "provenance": [
+      {
+        "field": "candidate_id",
+        "source": "ats_json",
+        "method": "primary_id_select",
+        "confidence": 0.95
+      },
+      {
+        "field": "full_name",
+        "source": "ats_json",
+        "method": "highest_confidence_select",
+        "confidence": 0.95
+      },
+      {
+        "field": "location",
+        "source": "ats_json",
+        "method": "highest_confidence_select",
+        "confidence": 0.95
+      },
+      {
+        "field": "headline",
+        "source": "ats_json",
+        "method": "highest_confidence_select",
+        "confidence": 0.95
+      },
+      {
+        "field": "years_experience",
+        "source": "ats_json",
+        "method": "highest_confidence_select",
+        "confidence": 0.95
+      },
+      {
+        "field": "emails[]",
+        "source": "recruiter_csv",
+        "method": "extraction_union",
+        "confidence": 0.9
+      },
+      {
+        "field": "phones[]",
+        "source": "recruiter_csv",
+        "method": "extraction_union",
+        "confidence": 0.9
+      },
+      {
+        "field": "phones[]",
+        "source": "unstructured_text",
+        "method": "extraction_union",
+        "confidence": 0.5
+      },
+      {
+        "field": "links.linkedin",
+        "source": "ats_json",
+        "method": "link_priority_select",
+        "confidence": 0.95
+      },
+      {
+        "field": "links.github",
+        "source": "ats_json",
+        "method": "link_priority_select",
+        "confidence": 0.95
+      },
+      {
+        "field": "skills[Python]",
+        "source": "recruiter_csv",
+        "method": "canonicalization",
+        "confidence": 0.9
+      },
+      {
+        "field": "skills[Django]",
+        "source": "recruiter_csv",
+        "method": "canonicalization",
+        "confidence": 0.9
+      },
+      {
+        "field": "skills[Docker]",
+        "source": "recruiter_csv",
+        "method": "canonicalization",
+        "confidence": 0.9
+      },
+      {
+        "field": "skills[Kubernetes]",
+        "source": "recruiter_csv",
+        "method": "canonicalization",
+        "confidence": 0.9
+      },
+      {
+        "field": "skills[Redis]",
+        "source": "recruiter_csv",
+        "method": "canonicalization",
+        "confidence": 0.9
+      },
+      {
+        "field": "skills[AWS]",
+        "source": "ats_json",
+        "method": "canonicalization",
+        "confidence": 0.95
+      },
+      {
+        "field": "skills[SQL]",
+        "source": "unstructured_text",
+        "method": "canonicalization",
+        "confidence": 0.5
+      },
+      {
+        "field": "skills[Git]",
+        "source": "unstructured_text",
+        "method": "canonicalization",
+        "confidence": 0.5
+      },
+      {
+        "field": "experience[]",
+        "source": "recruiter_csv",
+        "method": "nested_extraction",
+        "confidence": 0.9
+      },
+      {
+        "field": "education[]",
+        "source": "ats_json",
+        "method": "nested_extraction",
+        "confidence": 0.95
+      },
+      {
+        "field": "education[]",
+        "source": "unstructured_text",
+        "method": "nested_extraction",
+        "confidence": 0.5
+      }
+    ]
+  },
+  {
+    "full_name": "Priya Sharma",
+    "primary_email": "priya.sharma@techcorp.io",
+    "phone": "+919876543210",
+    "skills": [
+      {
+        "name": "Python",
+        "confidence": 0.85
+      },
+      {
+        "name": "TensorFlow",
+        "confidence": 0.85
+      },
+      {
+        "name": "PyTorch",
+        "confidence": 0.7
+      },
+      {
+        "name": "SQL",
+        "confidence": 0.85
+      },
+      {
+        "name": "Machine Learning",
+        "confidence": 0.7
+      },
+      {
+        "name": "Keras",
+        "confidence": 0.7
+      },
+      {
+        "name": "Spark",
+        "confidence": 0.7
+      }
+    ],
+    "overall_confidence": 0.95,
+    "provenance": [
+      {
+        "field": "candidate_id",
+        "source": "ats_json",
+        "method": "primary_id_select",
+        "confidence": 0.95
+      },
+      {
+        "field": "full_name",
+        "source": "ats_json",
+        "method": "highest_confidence_select",
+        "confidence": 0.95
+      },
+      {
+        "field": "location",
+        "source": "ats_json",
+        "method": "highest_confidence_select",
+        "confidence": 0.95
+      },
+      {
+        "field": "headline",
+        "source": "ats_json",
+        "method": "highest_confidence_select",
+        "confidence": 0.95
+      },
+      {
+        "field": "years_experience",
+        "source": "ats_json",
+        "method": "highest_confidence_select",
+        "confidence": 0.95
+      },
+      {
+        "field": "emails[]",
+        "source": "recruiter_csv",
+        "method": "extraction_union",
+        "confidence": 0.9
+      },
+      {
+        "field": "phones[]",
+        "source": "recruiter_csv",
+        "method": "extraction_union",
+        "confidence": 0.9
+      },
+      {
+        "field": "links.linkedin",
+        "source": "ats_json",
+        "method": "link_priority_select",
+        "confidence": 0.95
+      },
+      {
+        "field": "links.github",
+        "source": "ats_json",
+        "method": "link_priority_select",
+        "confidence": 0.95
+      },
+      {
+        "field": "skills[Python]",
+        "source": "recruiter_csv",
+        "method": "canonicalization",
+        "confidence": 0.9
+      },
+      {
+        "field": "skills[TensorFlow]",
+        "source": "recruiter_csv",
+        "method": "canonicalization",
+        "confidence": 0.9
+      },
+      {
+        "field": "skills[PyTorch]",
+        "source": "recruiter_csv",
+        "method": "canonicalization",
+        "confidence": 0.9
+      },
+      {
+        "field": "skills[SQL]",
+        "source": "recruiter_csv",
+        "method": "canonicalization",
+        "confidence": 0.9
+      },
+      {
+        "field": "skills[Machine Learning]",
+        "source": "recruiter_csv",
+        "method": "canonicalization",
+        "confidence": 0.9
+      },
+      {
+        "field": "skills[Keras]",
+        "source": "ats_json",
+        "method": "canonicalization",
+        "confidence": 0.95
+      },
+      {
+        "field": "skills[Spark]",
+        "source": "ats_json",
+        "method": "canonicalization",
+        "confidence": 0.95
+      },
+      {
+        "field": "experience[]",
+        "source": "recruiter_csv",
+        "method": "nested_extraction",
+        "confidence": 0.9
+      },
+      {
+        "field": "education[]",
+        "source": "ats_json",
+        "method": "nested_extraction",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "full_name": "Rohith Naidu",
+    "primary_email": "rohith.n@startup.com",
+    "phone": "+919988776655",
+    "skills": [
+      {
+        "name": "Java",
+        "confidence": 0.7
+      },
+      {
+        "name": "Spring Boot",
+        "confidence": 0.7
+      },
+      {
+        "name": "PostgreSQL",
+        "confidence": 0.7
+      },
+      {
+        "name": "AWS",
+        "confidence": 0.7
+      },
+      {
+        "name": "Docker",
+        "confidence": 0.7
+      }
+    ],
+    "overall_confidence": 0.59,
+    "provenance": [
+      {
+        "field": "candidate_id",
+        "source": "recruiter_csv",
+        "method": "primary_id_select",
+        "confidence": 0.9
+      },
+      {
+        "field": "full_name",
+        "source": "recruiter_csv",
+        "method": "highest_confidence_select",
+        "confidence": 0.9
+      },
+      {
+        "field": "headline",
+        "source": "recruiter_csv",
+        "method": "highest_confidence_select",
+        "confidence": 0.9
+      },
+      {
+        "field": "years_experience",
+        "source": "recruiter_csv",
+        "method": "highest_confidence_select",
+        "confidence": 0.9
+      },
+      {
+        "field": "emails[]",
+        "source": "recruiter_csv",
+        "method": "extraction_union",
+        "confidence": 0.9
+      },
+      {
+        "field": "phones[]",
+        "source": "recruiter_csv",
+        "method": "extraction_union",
+        "confidence": 0.9
+      },
+      {
+        "field": "skills[Java]",
+        "source": "recruiter_csv",
+        "method": "canonicalization",
+        "confidence": 0.9
+      },
+      {
+        "field": "skills[Spring Boot]",
+        "source": "recruiter_csv",
+        "method": "canonicalization",
+        "confidence": 0.9
+      },
+      {
+        "field": "skills[PostgreSQL]",
+        "source": "recruiter_csv",
+        "method": "canonicalization",
+        "confidence": 0.9
+      },
+      {
+        "field": "skills[AWS]",
+        "source": "recruiter_csv",
+        "method": "canonicalization",
+        "confidence": 0.9
+      },
+      {
+        "field": "skills[Docker]",
+        "source": "recruiter_csv",
+        "method": "canonicalization",
+        "confidence": 0.9
+      },
+      {
+        "field": "experience[]",
+        "source": "recruiter_csv",
+        "method": "nested_extraction",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "full_name": "Anjali Reddy",
+    "primary_email": "anjali.r@globalsoft.com",
+    "phone": "+14152345678",
+    "skills": [
+      {
+        "name": "Python",
+        "confidence": 0.7
+      },
+      {
+        "name": "NLP",
+        "confidence": 0.7
+      },
+      {
+        "name": "PyTorch",
+        "confidence": 0.7
+      },
+      {
+        "name": "Spark",
+        "confidence": 0.7
+      },
+      {
+        "name": "Kafka",
+        "confidence": 0.7
+      }
+    ],
+    "overall_confidence": 0.59,
+    "provenance": [
+      {
+        "field": "candidate_id",
+        "source": "recruiter_csv",
+        "method": "primary_id_select",
+        "confidence": 0.9
+      },
+      {
+        "field": "full_name",
+        "source": "recruiter_csv",
+        "method": "highest_confidence_select",
+        "confidence": 0.9
+      },
+      {
+        "field": "headline",
+        "source": "recruiter_csv",
+        "method": "highest_confidence_select",
+        "confidence": 0.9
+      },
+      {
+        "field": "years_experience",
+        "source": "recruiter_csv",
+        "method": "highest_confidence_select",
+        "confidence": 0.9
+      },
+      {
+        "field": "emails[]",
+        "source": "recruiter_csv",
+        "method": "extraction_union",
+        "confidence": 0.9
+      },
+      {
+        "field": "phones[]",
+        "source": "recruiter_csv",
+        "method": "extraction_union",
+        "confidence": 0.9
+      },
+      {
+        "field": "skills[Python]",
+        "source": "recruiter_csv",
+        "method": "canonicalization",
+        "confidence": 0.9
+      },
+      {
+        "field": "skills[NLP]",
+        "source": "recruiter_csv",
+        "method": "canonicalization",
+        "confidence": 0.9
+      },
+      {
+        "field": "skills[PyTorch]",
+        "source": "recruiter_csv",
+        "method": "canonicalization",
+        "confidence": 0.9
+      },
+      {
+        "field": "skills[Spark]",
+        "source": "recruiter_csv",
+        "method": "canonicalization",
+        "confidence": 0.9
+      },
+      {
+        "field": "skills[Kafka]",
+        "source": "recruiter_csv",
+        "method": "canonicalization",
+        "confidence": 0.9
+      },
+      {
+        "field": "experience[]",
+        "source": "recruiter_csv",
+        "method": "nested_extraction",
+        "confidence": 0.9
+      }
+    ]
+  }
+]

@@ -1,0 +1,66 @@
+{
+  "candidates": [
+    {
+      "candidate_id": "C001",
+      "full_name": "John Doe",
+      "email": "johndoe@example.com",
+      "phone": "+1-555-019-2834",
+      "location": { "city": "San Francisco", "state": "CA", "country": "US" },
+      "headline": "Senior Software Engineer",
+      "years_experience": 7,
+      "skills": ["Python", "Django", "Redis", "Docker", "Kubernetes", "AWS"],
+      "experience": [
+        {
+          "company": "Google Inc.",
+          "title": "Senior Software Engineer",
+          "start_date": "2018-06",
+          "end_date": "present",
+          "description": "Led backend microservices development at scale."
+        }
+      ],
+      "education": [
+        {
+          "institution": "MIT",
+          "degree": "Bachelor's",
+          "field": "Computer Science",
+          "graduation_year": 2017
+        }
+      ],
+      "links": {
+        "linkedin": "https://linkedin.com/in/johndoe",
+        "github": "https://github.com/johndoe"
+      }
+    },
+    {
+      "candidate_id": "C002",
+      "full_name": "Priya Sharma",
+      "email": "priya.sharma@techcorp.io",
+      "phone": "+919876543210",
+      "location": { "city": "Bangalore", "state": "KA", "country": "IN" },
+      "headline": "Senior Data Scientist",
+      "years_experience": 5,
+      "skills": ["Python", "TensorFlow", "Keras", "SQL", "Spark"],
+      "experience": [
+        {
+          "company": "Microsoft",
+          "title": "Data Scientist",
+          "start_date": "2019-03",
+          "end_date": "present",
+          "description": "Built recommendation engines and NLP pipelines."
+        }
+      ],
+      "education": [
+        {
+          "institution": "IIT Bombay",
+          "degree": "Master's",
+          "field": "Data Science",
+          "graduation_year": 2019
+        }
+      ],
+      "links": {
+        "linkedin": "https://linkedin.com/in/priyasharma",
+        "github": "https://github.com/priyasharma"
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+JOHN DOE
+johndoe@example.com | (555) 019-2834 | San Francisco, CA
+https://github.com/johndoe | https://linkedin.com/in/johndoe
+
+SUMMARY
+Senior Backend Engineer with 5 years of experience building scalable systems.
+
+EXPERIENCE
+Google - Software Engineer
+2021-06 to Present
+Building search infrastructure.
+
+Facebook - Software Engineer Intern
+2020-05 to 2020-08
+Worked on newsfeed backend.
+
+EDUCATION
+Stanford University
+B.S. in Computer Science, 2021
+
+SKILLS
+Python, Django, AWS, SQL, REST APIs, Git, Docker, Kubernetes
